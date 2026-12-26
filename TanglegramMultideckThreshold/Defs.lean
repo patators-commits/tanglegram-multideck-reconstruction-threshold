@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Tactic
 
 @[expose] public section
 
