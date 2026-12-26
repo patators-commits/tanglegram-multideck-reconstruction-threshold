@@ -1,6 +1,7 @@
 module
 
 public import TanglegramMultideckThreshold.Defs
+public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -188,7 +189,7 @@ theorem recover_inclusion (T U : Tree α) (e : Equiv.Perm α)
     obtain ⟨C, hC, hCa, hCb⟩ := lift b hb
     have hxB := (hBa x (Finset.mem_erase.mp ha).1.symm).mpr hx
     have hxC := (hCa x (Finset.mem_erase.mp hb).1.symm).mpr hx
-    have hba := hBa b (fun h => hab h.symm)
+    have hba := hBa b hab.symm
     have hca := hCa a hab
     rcases U.laminar B hB C hC with hsub | hsub | hdis
     · by_cases hm : a ∈ A
@@ -348,37 +349,10 @@ def sample (n : ℕ) [NeZero n] (b : Bool)
 set_option maxRecDepth 16384
 set_option maxHeartbeats 8000000
 
-set_option synthInstance.maxSize 4096 in
-theorem valid_samples :
-    (Valid (leftData 6) ∧ Valid (rightData 6 false) ∧ Valid (rightData 6 true)) ∧
-    (Valid (leftData 7) ∧ Valid (rightData 7 false) ∧ Valid (rightData 7 true)) := by
-  have proper {n : ℕ} (A B : Finset (Fin n)) :
-      A ⊂ B ↔ A ⊆ B ∧ ¬ B ⊆ A := Iff.rfl
-  have incl {n : ℕ} (A B : Finset (Fin n)) :
-      A ⊆ B ↔ ∀ x ∈ A, x ∈ B := Iff.rfl
-  have apart {n : ℕ} (A B : Finset (Fin n)) :
-      Disjoint A B ↔ ∀ x ∈ A, x ∉ B := by
-    constructor
-    · intro h x hx
-      exact Finset.disjoint_left.mp h hx
-    · intro h
-      exact Finset.disjoint_left.mpr (fun {x} hx => h x hx)
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
-  all_goals
-    simp only [Valid, proper, incl, apart]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
-
-def T6 : Tanglegram (Fin 6) :=
-  sample 6 false ⟨valid_samples.1.1, valid_samples.1.2.1⟩
-
-def U6 : Tanglegram (Fin 6) :=
-  sample 6 true ⟨valid_samples.1.1, valid_samples.1.2.2⟩
-
-def T7 : Tanglegram (Fin 7) :=
-  sample 7 false ⟨valid_samples.2.1, valid_samples.2.2.1⟩
-
-def U7 : Tanglegram (Fin 7) :=
-  sample 7 true ⟨valid_samples.2.1, valid_samples.2.2.2⟩
+def T6 : Tanglegram (Fin 6) := sample 6 false (by unfold Valid; decide +kernel)
+def U6 : Tanglegram (Fin 6) := sample 6 true (by unfold Valid; decide +kernel)
+def T7 : Tanglegram (Fin 7) := sample 7 false (by unfold Valid; decide +kernel)
+def U7 : Tanglegram (Fin 7) := sample 7 true (by unfold Valid; decide +kernel)
 
 def twist (n : ℕ) [NeZero n] : Equiv.Perm (Fin n) :=
   (Equiv.swap 2 4).trans (Equiv.swap 3 5)
