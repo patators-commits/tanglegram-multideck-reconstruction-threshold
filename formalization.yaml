@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Six-Leaf Host-Parasite Tanglegram Multideck Collision and Lower Threshold N >= 7 for Phylogenetic Reconstruction"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) constructing an explicit pair of non-isomorphic 6-leaf binary phylogenetic tanglegrams with identical single-leaf-deletion multidecks (establishing the sharp threshold bound N >= 7 in the Wagner-Szekely tanglegram reconstruction problem), together with a 6-of-7 card overlap witness at n = 7 and unique two-permutation reconstruction for n >= 7.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO", "q-bio.PE"]
+  msc2020: ["05C05", "05C60", "92D15"]
+
+sources:
+  - title: "Reconstruction of Tanglegrams"
+    authors:
+      - "Stephan Wagner"
+      - "Laszlo A. Szekely"
+    id: "https://arxiv.org/abs/2501.13670"
+    type: "preprint"
+    location: "arXiv:2501.13670"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Establishes the n = 6 non-isomorphic multideck collision, N >= 7 threshold bound, and n >= 7 two-permutation unique reconstruction."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4.37.1 formalization of TanglegramReconstruction.six_collision, TanglegramReconstruction.seven_overlap, TanglegramReconstruction.threshold_lower_bound using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Laminar cluster alignment capacity bound (<= 3 aligned leaves per permutation) and kernel-verified 6-leaf / 7-leaf witnesses.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Clean-room specification audit paired with multi-agent invariant construction."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes the exact definitions of the underlying research specification."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via frozen specification guard and 3-kernel lake comparator (Lean v4.37.1, NanoDa, con-ron)."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Explicit 6-leaf non-isomorphic tanglegram pair sharing identical multidecks"
+      lean: "TanglegramReconstruction.six_collision"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via kernel-verified laminar trees T6 and U6."
+    - source: "Explicit 7-leaf non-isomorphic tanglegram pair sharing 6 of 7 deletion cards"
+      lean: "TanglegramReconstruction.seven_overlap"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via T7 and U7."
+    - source: "Lower bound N >= 7 on universal tanglegram multideck reconstruction"
+      lean: "TanglegramReconstruction.threshold_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Direct consequence of six_collision."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."
