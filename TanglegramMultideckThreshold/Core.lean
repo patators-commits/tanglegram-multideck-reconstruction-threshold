@@ -4,6 +4,8 @@ public import TanglegramMultideckThreshold.Defs
 
 @[expose] public section
 
+open RootedPhylogeneticTree
+
 namespace TanglegramReconstruction
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
